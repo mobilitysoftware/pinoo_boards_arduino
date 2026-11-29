@@ -13,7 +13,7 @@ $KeywordsFile = Join-Path $PSScriptRoot "keywords.txt"
 $ExtLibsSrcDir = Join-Path $PSScriptRoot "pinoostudiodan_cekilen_libraries/libraries"
 $ExtLibs = @("Adafruit_NeoPixel", "IRremote", "LiquidCrystal_I2C", "Adafruit_PWM_Servo_Driver_Library", "Adafruit_BusIO", "SmartProv", "TBPubSubClient")
 
-$Version = "1.0.8"
+$Version = "1.0.9"
 
 # Platform Destinations
 $Destinations = @(
@@ -49,8 +49,16 @@ function Sync-LibrariesForPlatform {
     Copy-Item -Path $KeywordsFile -Destination $PinooDest -Force
     
     # 2. Sync External Dependencies (Adafruit_NeoPixel, IRremote, LiquidCrystal_I2C)
+    # Platform name from hardware/<platform>/<version>/libraries
+    $Platform = Split-Path (Split-Path (Split-Path $LibrariesDest -Parent) -Parent) -Leaf
     foreach ($LibName in $ExtLibs) {
         $LibSrc = Join-Path $ExtLibsSrcDir $LibName
+        # Platform-specific library version (e.g. libraries_esp32/IRremote 4.x for ESP32 core 3.x)
+        $OverrideSrc = Join-Path $PSScriptRoot "pinoostudiodan_cekilen_libraries/libraries_$Platform/$LibName"
+        if (Test-Path $OverrideSrc) {
+            Write-Host "Using $Platform-specific $LibName from $OverrideSrc" -ForegroundColor Yellow
+            $LibSrc = $OverrideSrc
+        }
         $LibDest = Join-Path $LibrariesDest $LibName
         
         if (Test-Path $LibSrc) {

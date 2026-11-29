@@ -76,9 +76,9 @@ pinoo_sdk/
 │   ├── Pinoo_Moto/               # Pinoo Moto (Çoklu Motor) örnek projeleri
 │   └── Pinoo_ESP32/              # Pinoo ESP32 (IoT/Wi-Fi) örnek projeleri
 ├── hardware/                     # Arduino IDE Kart Yöneticisi Paketleri
-│   ├── avr/                      # AVR Kart Tanımları ve Kütüphaneleri (1.0.8)
-│   ├── esp32/                    # ESP32 Kart Tanımları ve Kütüphaneleri (1.0.8)
-│   └── esp8266/                  # ESP-01 (ESP8266) Kart Tanımı: Pinoo Moto Wi-Fi köprüsü (1.0.8)
+│   ├── avr/                      # AVR Kart Tanımları ve Kütüphaneleri (1.0.9)
+│   ├── esp32/                    # ESP32 Kart Tanımları ve Kütüphaneleri (1.0.9)
+│   └── esp8266/                  # ESP-01 (ESP8266) Kart Tanımı: Pinoo Moto Wi-Fi köprüsü (1.0.9)
 ├── example_projects/             # Hazır proje örnekleri (Örn: Pinoo Moto 4x4 araba)
 ├── errors/                       # Derleme hata kodları kılavuzu (E01...E14)
 ├── library.properties            # Arduino Kütüphane Metadata Dosyası
@@ -156,7 +156,7 @@ Pinoo SDK, geliştirme sürecini kolaylaştırmak amacıyla topluluk tarafından
 | **Adafruit BusIO**            | I2C ve SPI donanım haberleşme altyapısı             | Adafruit Industries                 | BSD-3-Clause |
 | **Adafruit PWM Servo Driver** | PCA9685 PWM sürücü kontrolü (Pinoo Moto)            | Adafruit Industries                 | BSD-3-Clause |
 | **ArduinoJson**               | JSON formatında veri paketleme ve ayrıştırma        | Benoît Blanchon                     | MIT          |
-| **IRremote**                  | Kızılötesi (IR) alıcı ve verici sinyal yönetimi     | shirriff, z3t0, Armin Joachimsmeyer | MIT          |
+| **IRremote**                  | Kızılötesi (IR) alıcı ve verici sinyal yönetimi (AVR: 3.8.0, ESP32: 4.7.1) | shirriff, z3t0, Armin Joachimsmeyer | MIT          |
 | **LiquidCrystal I2C**         | I2C destekli LCD ekranların kontrolü                | Frank de Brabander                  | LGPL-2.1     |
 | **ServoESP32**                | ESP32 üzerinde kararlı Servo motor kontrolü         | Jaroslav Paral                      | GPL-3.0      |
 | **ThingsBoard**               | ThingsBoard IoT bulut platformu istemcisi           | ThingsBoard Authors                 | Apache-2.0   |
