@@ -47,6 +47,7 @@ class HashGenerator {
 
   private:
     mbedtls_md_context_t m_ctx; // Context used to access the already written bytes and update them latter
+    mbedtls_md_type_t m_type;   // Pinoo: hash type, kept so mbedtls private fields are never touched (ESP32 core 4.x)
 
     /// @brief Calculates the final hash value
     /// @param hash Output byte array that the hash value will be copied into
