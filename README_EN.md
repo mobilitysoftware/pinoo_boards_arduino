@@ -76,9 +76,9 @@ pinoo_sdk/
 │   ├── Pinoo_Moto/               # Pinoo Moto (Multi-Motor) example projects
 │   └── Pinoo_ESP32/              # Pinoo ESP32 (IoT/Wi-Fi) example projects
 ├── hardware/                     # Arduino IDE Board Manager Packages
-│   ├── avr/                      # AVR Board Definitions & Libraries (1.0.9)
-│   ├── esp32/                    # ESP32 Board Definitions & Libraries (1.0.9)
-│   └── esp8266/                  # ESP-01 (ESP8266) board definition: Pinoo Moto Wi-Fi bridge (1.0.9)
+│   ├── avr/                      # AVR Board Definitions & Libraries (1.0.10)
+│   ├── esp32/                    # ESP32 Board Definitions & Libraries (1.0.10)
+│   └── esp8266/                  # ESP-01 (ESP8266) board definition: Pinoo Moto Wi-Fi bridge (1.0.10)
 ├── example_projects/             # Ready-made project examples (e.g. Pinoo Moto 4x4 car)
 ├── errors/                       # Compile-time error code guide (E01...E14)
 ├── library.properties            # Arduino Library Metadata File
@@ -152,6 +152,7 @@ Pinoo SDK relies on several outstanding open-source libraries and frameworks dev
 | **Adafruit NeoPixel** | WS2812 Addressable RGB LED control | Adafruit Industries | LGPL-3.0 |
 | **Adafruit BusIO** | I2C and SPI hardware communication helpers | Adafruit Industries | BSD-3-Clause |
 | **Adafruit PWM Servo Driver** | PCA9685 PWM driver control (Pinoo Moto) | Adafruit Industries | BSD-3-Clause |
+| **ArduinoHttpClient** | HTTP client used by ThingsBoard (ESP32 only) | Arduino | Apache-2.0 |
 | **ArduinoJson** | JSON serialization and deserialization | Benoît Blanchon | MIT |
 | **IRremote** | Infrared (IR) transmitter & receiver signal management (AVR: 3.8.0, ESP32: 4.7.1) | shirriff, z3t0, Armin Joachimsmeyer | MIT |
 | **LiquidCrystal I2C** | Control of I2C character LCDs | Frank de Brabander | LGPL-2.1 |
