@@ -13,6 +13,10 @@ $KeywordsFile = Join-Path $PSScriptRoot "keywords.txt"
 $ExtLibsSrcDir = Join-Path $PSScriptRoot "pinoostudiodan_cekilen_libraries/libraries"
 $ExtLibs = @("Adafruit_NeoPixel", "IRremote", "LiquidCrystal_I2C", "Adafruit_PWM_Servo_Driver_Library", "Adafruit_BusIO", "SmartProv", "TBPubSubClient")
 
+# Platform-only libraries, taken from pinoostudiodan_cekilen_libraries/libraries_<platform>/
+# ArduinoHttpClient: needed by the bundled ThingsBoard library (Arduino_HTTP_Client), ESP32 only
+$PlatformExtLibs = @{ "esp32" = @("ArduinoHttpClient") }
+
 $Version = "1.0.9"
 
 # Platform Destinations
@@ -51,7 +55,9 @@ function Sync-LibrariesForPlatform {
     # 2. Sync External Dependencies (Adafruit_NeoPixel, IRremote, LiquidCrystal_I2C)
     # Platform name from hardware/<platform>/<version>/libraries
     $Platform = Split-Path (Split-Path (Split-Path $LibrariesDest -Parent) -Parent) -Leaf
-    foreach ($LibName in $ExtLibs) {
+    $PlatformLibs = $ExtLibs
+    if ($PlatformExtLibs.ContainsKey($Platform)) { $PlatformLibs = $ExtLibs + $PlatformExtLibs[$Platform] }
+    foreach ($LibName in $PlatformLibs) {
         $LibSrc = Join-Path $ExtLibsSrcDir $LibName
         # Platform-specific library version (e.g. libraries_esp32/IRremote 4.x for ESP32 core 3.x)
         $OverrideSrc = Join-Path $PSScriptRoot "pinoostudiodan_cekilen_libraries/libraries_$Platform/$LibName"

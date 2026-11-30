@@ -8,6 +8,7 @@
 
 // Library includes.
 #include <functional>
+#include <cstdint> // Pinoo: GCC 14 ile uint64_t icin gerekli
 #if !THINGSBOARD_USE_ESP_TIMER
 #include <Ticker.h>
 #endif // !THINGSBOARD_USE_ESP_TIMER
