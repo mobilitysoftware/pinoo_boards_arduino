@@ -76,9 +76,9 @@ pinoo_sdk/
 │   ├── Pinoo_Moto/               # Pinoo Moto (Multi-Motor) example projects
 │   └── Pinoo_ESP32/              # Pinoo ESP32 (IoT/Wi-Fi) example projects
 ├── hardware/                     # Arduino IDE Board Manager Packages
-│   ├── avr/                      # AVR Board Definitions & Libraries (1.0.10)
-│   ├── esp32/                    # ESP32 Board Definitions & Libraries (1.0.10)
-│   └── esp8266/                  # ESP-01 (ESP8266) board definition: Pinoo Moto Wi-Fi bridge (1.0.10)
+│   ├── avr/                      # AVR Board Definitions & Libraries (1.0.11)
+│   ├── esp32/                    # ESP32 Board Definitions & Libraries (1.0.11)
+│   └── esp8266/                  # ESP-01 (ESP8266) board definition: Pinoo Moto Wi-Fi bridge (1.0.11)
 ├── example_projects/             # Ready-made project examples (e.g. Pinoo Moto 4x4 car)
 ├── errors/                       # Compile-time error code guide (E01...E14)
 ├── library.properties            # Arduino Library Metadata File
@@ -149,7 +149,7 @@ Pinoo SDK relies on several outstanding open-source libraries and frameworks dev
 
 | Library / Project | Purpose | Developer / Owner | License |
 | :--- | :--- | :--- | :--- |
-| **Adafruit NeoPixel** | WS2812 Addressable RGB LED control | Adafruit Industries | LGPL-3.0 |
+| **Adafruit NeoPixel** | WS2812 Addressable RGB LED control (AVR/ESP8266: 1.10.5, ESP32: 1.15.5) | Adafruit Industries | LGPL-3.0 |
 | **Adafruit BusIO** | I2C and SPI hardware communication helpers | Adafruit Industries | BSD-3-Clause |
 | **Adafruit PWM Servo Driver** | PCA9685 PWM driver control (Pinoo Moto) | Adafruit Industries | BSD-3-Clause |
 | **ArduinoHttpClient** | HTTP client used by ThingsBoard (ESP32 only) | Arduino | Apache-2.0 |

@@ -76,9 +76,9 @@ pinoo_sdk/
 │   ├── Pinoo_Moto/               # Pinoo Moto (Çoklu Motor) örnek projeleri
 │   └── Pinoo_ESP32/              # Pinoo ESP32 (IoT/Wi-Fi) örnek projeleri
 ├── hardware/                     # Arduino IDE Kart Yöneticisi Paketleri
-│   ├── avr/                      # AVR Kart Tanımları ve Kütüphaneleri (1.0.10)
-│   ├── esp32/                    # ESP32 Kart Tanımları ve Kütüphaneleri (1.0.10)
-│   └── esp8266/                  # ESP-01 (ESP8266) Kart Tanımı: Pinoo Moto Wi-Fi köprüsü (1.0.10)
+│   ├── avr/                      # AVR Kart Tanımları ve Kütüphaneleri (1.0.11)
+│   ├── esp32/                    # ESP32 Kart Tanımları ve Kütüphaneleri (1.0.11)
+│   └── esp8266/                  # ESP-01 (ESP8266) Kart Tanımı: Pinoo Moto Wi-Fi köprüsü (1.0.11)
 ├── example_projects/             # Hazır proje örnekleri (Örn: Pinoo Moto 4x4 araba)
 ├── errors/                       # Derleme hata kodları kılavuzu (E01...E14)
 ├── library.properties            # Arduino Kütüphane Metadata Dosyası
@@ -152,7 +152,7 @@ Pinoo SDK, geliştirme sürecini kolaylaştırmak amacıyla topluluk tarafından
 
 | Kütüphane / Proje             | Kullanım Amacı                                      | Geliştirici / Sahibi                | Lisans       |
 | :---------------------------- | :-------------------------------------------------- | :---------------------------------- | :----------- |
-| **Adafruit NeoPixel**         | NeoPixel adreslenebilir RGB LED kontrolü            | Adafruit Industries                 | LGPL-3.0     |
+| **Adafruit NeoPixel**         | NeoPixel adreslenebilir RGB LED kontrolü (AVR/ESP8266: 1.10.5, ESP32: 1.15.5) | Adafruit Industries                 | LGPL-3.0     |
 | **Adafruit BusIO**            | I2C ve SPI donanım haberleşme altyapısı             | Adafruit Industries                 | BSD-3-Clause |
 | **Adafruit PWM Servo Driver** | PCA9685 PWM sürücü kontrolü (Pinoo Moto)            | Adafruit Industries                 | BSD-3-Clause |
 | **ArduinoHttpClient**         | ThingsBoard için HTTP istemcisi (yalnız ESP32)      | Arduino                             | Apache-2.0   |
