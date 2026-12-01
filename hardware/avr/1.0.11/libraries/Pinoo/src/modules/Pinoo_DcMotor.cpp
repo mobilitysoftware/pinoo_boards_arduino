@@ -142,9 +142,13 @@ void Pinoo_DcMotor::stop() {
 
 void Pinoo_DcMotor::brake() {
 #if defined(PINOO_BOARD_MOTO)
-    // Aktif fren: her iki girişi de HIGH yap / Active brake: set both inputs HIGH
-    PinooMotoDriver::setPWM(_in1, 0, 4095);
-    PinooMotoDriver::setPWM(_in2, 0, 4095);
+    // Pinoo Moto's driver runs in phase/enable mode: _in1 = direction, _in2 = speed
+    // (see setSpeed: reverse is IN1 HIGH + IN2 duty). Setting both HIGH therefore meant
+    // "full speed backward", not a brake. In this mode, speed (enable) = 0 shorts the
+    // motor outputs, which is the brake.
+    // TR: Moto sürücüsü yön/hız modunda; ikisini birden HIGH yapmak tam hız geri demekti.
+    PinooMotoDriver::setPWM(_in1, 0, 0);
+    PinooMotoDriver::setPWM(_in2, 0, 0);
 #else
     PINOO_PREPARE_GPIO(_in1);
     PINOO_PREPARE_GPIO(_in2);

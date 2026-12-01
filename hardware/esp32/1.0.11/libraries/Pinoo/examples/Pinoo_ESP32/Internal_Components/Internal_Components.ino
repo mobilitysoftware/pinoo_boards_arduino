@@ -3,24 +3,25 @@
  * @brief Pinoo ESP32 Shield üzerindeki dahili bileşenlerin kullanım örneği.
  *
  * Bu örnek Pinoo ESP32 Shield-V1.1 kartındaki dahili bileşenleri gösterir:
- *   - Dahili LED          → GPIO 13
- *   - RGB NeoPixel LED    → GPIO 13 (Pinoo ONE ile aynı pin)
+ *   - RGB NeoPixel LED    → GPIO 13 (2 LED: RGB D13.1 ve D13.2)
  *   - IR Kızılötesi Alıcı → GPIO 12 (Pinoo ONE ile aynı pin)
  *   - Dahili Motor 1      → D0 / D2  (L293D)
  *   - Dahili Motor 2      → D4 / D15 (L293D)
+ *
+ * NOT: Kartın USER LED'i de GPIO 13'e bağlıdır, yani RGB LED'lerin veri hattını paylaşır.
+ * Aynı programda Pinoo_Led(PINOO_INTERNAL_LED) ile Pinoo_RgbLed'i birlikte kullanma:
+ * LED'i açıp kapatmak RGB LED'lerin verisini bozar. Bu örnek yalnız RGB LED'leri kullanır.
  *
  * NOT: Pinoo ESP32 Shield'de dahili buton, LDR ve buzzer YOKTUR.
  * Bu bileşenler için ilgili port modüllerini kullanınız.
  *
  * Bilingual (TR/EN) example for Pinoo ESP32 Shield on-board components:
- *   - On-board LED (D13), RGB NeoPixel (D13), IR Receiver (D12)
+ *   - RGB NeoPixel (D13), IR Receiver (D12). The USER LED shares D13 with the RGB data line,
+ *     so this example does not drive it with Pinoo_Led.
  *   - Built-in DC Motor 1 (D0/D2) and Motor 2 (D4/D15) via L293D driver
  */
 
 #include <Pinoo.h>
-
-// Dahili LED / On-board LED
-Pinoo_Led dahiliLed(PINOO_INTERNAL_LED);
 
 // Dahili RGB NeoPixel LED (GPIO 13, 2 LED zinciri)
 // On-board RGB NeoPixel (same GPIO 13 as Pinoo ONE, 2-LED chain)
@@ -38,7 +39,6 @@ void setup() {
   Serial.begin(115200);
 
   // Bileşenleri başlat / Initialize components
-  dahiliLed.begin();
   dahiliRgb.begin();
   dahiliIr.begin();
   motor1.begin();
@@ -69,8 +69,8 @@ void loop() {
     }
   }
 
-  // LED yanıp sönsün / Blink on-board LED
-  dahiliLed.toggle();
+  // RGB LED'ler mor yansın / Light the RGB LEDs purple
+  dahiliRgb.setColorAll(150, 0, 255);
 
   // Motorları çalıştır ve durdur / Run and stop motors
   motor1.setSpeed(150);
