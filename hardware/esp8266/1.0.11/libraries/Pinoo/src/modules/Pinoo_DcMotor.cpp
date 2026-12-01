@@ -34,6 +34,18 @@ Pinoo_DcMotor::Pinoo_DcMotor(MotorChannel channel) {
         case MOTOR8:      _in1 = 14; _in2 = 15; break;
         default:          _in1 = 0;  _in2 = 1;  break;
     }
+#elif defined(PINOO_BOARD_ESP32)
+    // Pinoo ESP32 has two on-board motor outputs (L293D). LEFT_MOTOR / MOTOR1 is Motor 1,
+    // every other channel is Motor 2. Before this, the ONE pin numbers below (10, 11, 5, 6)
+    // were used here too: GPIO 10/11 are the ESP32 flash pins, so the board crashed.
+    _isRight = false;  // same wiring as Pinoo_DcMotor(PINOO_ESP32_MOTORx_A, PINOO_ESP32_MOTORx_B)
+    if (channel == LEFT_MOTOR || channel == MOTOR1) {
+        _in1 = PINOO_ESP32_MOTOR1_A;
+        _in2 = PINOO_ESP32_MOTOR1_B;
+    } else {
+        _in1 = PINOO_ESP32_MOTOR2_A;
+        _in2 = PINOO_ESP32_MOTOR2_B;
+    }
 #else
     if (channel == LEFT_MOTOR) {
         _in1 = 11;

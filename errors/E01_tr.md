@@ -60,3 +60,9 @@ Pinoo Moto'da dört kapı vardır (**DOOR1 - DOOR4**). Genel mesajdaki "Port 5, 
 * **Pinoo Moto'da geçerli kapılar:** DOOR3, DOOR4
 * Analog modüller (ışık, potansiyometre, toprak nem, su seviye) DOOR3 ya da DOOR4'e takılır.
 * Kapı haritası için: [Pinoo Moto Dokümanları](https://pinoo-moto.gitbook.io/pinoo-moto/).
+
+---
+
+## Pinoo ESP32 kullanıyorsanız
+
+Analog sensörler (LDR, potansiyometre, toprak nemi, su seviyesi) **DOOR5, DOOR6, DOOR7, DOOR8 ya da DOOR9**'a bağlanır. Wi-Fi açıkken DOOR6 ve DOOR7'den analog okuma yapılamaz; internete bağlı projelerde **DOOR5, DOOR8 ya da DOOR9** kullanın. Örnek: `Pinoo_Ldr ldr(DOOR5);`

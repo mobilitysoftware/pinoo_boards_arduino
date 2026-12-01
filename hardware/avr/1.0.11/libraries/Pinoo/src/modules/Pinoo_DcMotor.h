@@ -40,6 +40,7 @@ public:
     /**
      * @brief Constructor for predefined motor channels.
      * @param channel Pinoo Moto: MOTOR1..MOTOR8. Pinoo ONE/Shield/Bricky: LEFT_MOTOR or RIGHT_MOTOR.
+     *                Pinoo ESP32: LEFT_MOTOR / MOTOR1 = Motor 1, RIGHT_MOTOR / MOTOR2 = Motor 2.
      */
     Pinoo_DcMotor(MotorChannel channel);
 

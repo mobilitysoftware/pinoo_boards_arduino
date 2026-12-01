@@ -42,6 +42,27 @@
     #define PINOO_ERR_E14 \
         "PINOO ERROR [E14]: On Pinoo Moto, servo motors connect to the motor driver channels, not to doors. Use Pinoo_Servo(channel) with a channel number from 0 to 15. " \
         "For support visit: https://github.com/mobilitysoftware/pinoo_boards_arduino/blob/main/errors/E14.md"
+#elif defined(ARDUINO_PINOO_ESP32) || defined(PINOO_BOARD_ESP32)
+    // Pinoo ESP32: its door numbers differ from Pinoo ONE / Shield, so it has its own messages.
+    #define PINOO_ERR_E01 \
+        "PINOO ERROR [E01]: On Pinoo ESP32, analog sensors can only be connected to the analog doors (DOOR5, DOOR6, DOOR7, DOOR8 or DOOR9). With Wi-Fi on, use DOOR5, DOOR8 or DOOR9. " \
+        "For support visit: https://github.com/mobilitysoftware/pinoo_boards_arduino/blob/main/errors/E01.md"
+
+    #define PINOO_ERR_E02 \
+        "PINOO ERROR [E02]: On Pinoo ESP32, this module needs a dual-signal door (DOOR3, DOOR4, DOOR6, DOOR7 or DOOR8). " \
+        "For support visit: https://github.com/mobilitysoftware/pinoo_boards_arduino/blob/main/errors/E02.md"
+
+    #define PINOO_ERR_E03 \
+        "PINOO ERROR [E03]: On Pinoo ESP32, the LCD Screen must be connected to the I2C door (DOOR10). " \
+        "For support visit: https://github.com/mobilitysoftware/pinoo_boards_arduino/blob/main/errors/E03.md"
+
+    #define PINOO_ERR_E04 \
+        "PINOO ERROR [E04]: On Pinoo ESP32, the Joystick and the Line Tracker require a door with two analog inputs (DOOR6, DOOR7 or DOOR8; with Wi-Fi on, DOOR8). " \
+        "For support visit: https://github.com/mobilitysoftware/pinoo_boards_arduino/blob/main/errors/E04.md"
+
+    #define PINOO_ERR_E13 \
+        "PINOO ERROR [E13]: On Pinoo ESP32, DOOR5 and DOOR9 are input-only. Output modules (LED, Buzzer, RGB LED, Servo, Temperature-Humidity) need DOOR1, DOOR2, DOOR3, DOOR4, DOOR6, DOOR7, DOOR8 or DOOR10. Input modules (Button, Motion, Tilt) and analog sensors work on DOOR5 and DOOR9. " \
+        "For support visit: https://github.com/mobilitysoftware/pinoo_boards_arduino/blob/main/errors/E13.md"
 #else
     #define PINOO_ERR_E01 \
         "PINOO ERROR [E01]: Analog sensors can only be connected to analog ports (Port 7, Port 8, Port 9, or Port 10). Digital ports (Ports 1-6) are not allowed. " \

@@ -56,3 +56,9 @@ Pinoo Moto'da dört kapı vardır (**DOOR1 - DOOR4**). Genel mesajdaki "Port 5, 
 * **Pinoo Moto'da geçerli kapılar:** DOOR4
 * LCD ekran DOOR4'e takılır (SDA = A4, SCL = A5).
 * Kapı haritası için: [Pinoo Moto Dokümanları](https://pinoo-moto.gitbook.io/pinoo-moto/).
+
+---
+
+## Pinoo ESP32 kullanıyorsanız
+
+LCD ekran yalnız I2C kapısı olan **DOOR10**'a bağlanır. Örnek: `Pinoo_Lcd lcd(DOOR10);`

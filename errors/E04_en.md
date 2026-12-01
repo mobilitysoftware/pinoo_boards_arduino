@@ -59,3 +59,9 @@ Pinoo Moto has four doors (**DOOR1 - DOOR4**). The "Port 5, 6, 9, 10" numbers in
 * **Valid two-analog doors on Pinoo Moto:** DOOR3, DOOR4
 * The joystick uses two analog inputs (X = pin4, Y = pin2), so it connects to DOOR3 or DOOR4. The line tracker also has two analog outputs (left = pin4, right = pin2) and follows the same rule: connect it to DOOR3 (DOOR4 is not recommended because it shares the I2C bus with the motor driver).
 * See the door map: [Pinoo Moto Docs](https://pinoo-moto.gitbook.io/pinoo-moto/).
+
+---
+
+## If you are using Pinoo ESP32
+
+The joystick and the line tracker connect to a door with two analog inputs: **DOOR6, DOOR7 or DOOR8**. With Wi-Fi on, use **DOOR8**. Example: `Pinoo_Joystick joystick(DOOR8);`

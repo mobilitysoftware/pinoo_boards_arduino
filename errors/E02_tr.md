@@ -60,3 +60,9 @@ Pinoo Moto'da dört kapı vardır (**DOOR1 - DOOR4**). Genel mesajdaki "Port 5, 
 * **Pinoo Moto'da geçerli kapılar:** DOOR1, DOOR2
 * Çift sinyalli dijital modüller (ultrasonik mesafe) iki dijital pin kullandığı için DOOR1 ya da DOOR2'ye takılır. DOOR3 yalnız analog, DOOR4 ise motor sürücüyle ortak I2C hattıdır.
 * Kapı haritası için: [Pinoo Moto Dokümanları](https://pinoo-moto.gitbook.io/pinoo-moto/).
+
+---
+
+## Pinoo ESP32 kullanıyorsanız
+
+İki sinyalli modüller (ultrasonik mesafe sensörü) **DOOR3, DOOR4, DOOR6, DOOR7 ya da DOOR8**'e bağlanır. Örnek: `Pinoo_DistanceSensor mesafe(DOOR3);`

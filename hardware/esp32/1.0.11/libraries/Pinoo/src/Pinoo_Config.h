@@ -182,7 +182,15 @@ namespace Pinoo {
 //   int value = PINOO_ANALOG_READ(_pin);
 // =============================================================================
 #if defined(ARDUINO_ARCH_ESP32)
-    #define PINOO_ANALOG_READ(pin) (analogRead(pin) >> 2)  // 12-bit -> 10-bit
+    // The active resolution is tracked in Pinoo_Adc.cpp, so a sketch that calls
+    // analogReadResolution(10) (as Pinoo Studio does) still gets 0-1023 here.
+    namespace Pinoo {
+        extern uint8_t adcBits;
+        inline int adcTo10Bit(int value) {
+            return (adcBits >= 10) ? (value >> (adcBits - 10)) : (value << (10 - adcBits));
+        }
+    }
+    #define PINOO_ANALOG_READ(pin) (Pinoo::adcTo10Bit(analogRead(pin)))  // any resolution -> 10-bit
 #else
     #define PINOO_ANALOG_READ(pin) (analogRead(pin))       // AVR native 10-bit
 #endif

@@ -60,3 +60,9 @@ Pinoo Moto has four doors (**DOOR1 - DOOR4**). The "Port 5, 6, 9, 10" numbers in
 * **Valid analog doors on Pinoo Moto:** DOOR3, DOOR4
 * Analog sensors (light, potentiometer, soil moisture, water level) connect to DOOR3 or DOOR4.
 * See the door map: [Pinoo Moto Docs](https://pinoo-moto.gitbook.io/pinoo-moto/).
+
+---
+
+## If you are using Pinoo ESP32
+
+Analog sensors (LDR, potentiometer, soil moisture, water level) connect to **DOOR5, DOOR6, DOOR7, DOOR8 or DOOR9**. With Wi-Fi on, DOOR6 and DOOR7 cannot read analog values; in internet projects use **DOOR5, DOOR8 or DOOR9**. Example: `Pinoo_Ldr ldr(DOOR5);`

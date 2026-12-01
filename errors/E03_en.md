@@ -56,3 +56,9 @@ Pinoo Moto has four doors (**DOOR1 - DOOR4**). The "Port 5, 6, 9, 10" numbers in
 * **Valid I2C door on Pinoo Moto:** DOOR4
 * The LCD screen connects to DOOR4 (SDA = A4, SCL = A5).
 * See the door map: [Pinoo Moto Docs](https://pinoo-moto.gitbook.io/pinoo-moto/).
+
+---
+
+## If you are using Pinoo ESP32
+
+The LCD screen only connects to the I2C door, **DOOR10**. Example: `Pinoo_Lcd lcd(DOOR10);`

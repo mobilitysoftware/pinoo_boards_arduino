@@ -60,3 +60,9 @@ Pinoo Moto has four doors (**DOOR1 - DOOR4**). The "Port 5, 6, 9, 10" numbers in
 * **Valid dual-signal digital doors on Pinoo Moto:** DOOR1, DOOR2
 * Dual-signal digital modules (ultrasonic distance) use two digital pins, so they connect to DOOR1 or DOOR2. The line tracker is analog: see E04. DOOR3 is analog-only and DOOR4 is the I2C bus shared with the motor driver.
 * See the door map: [Pinoo Moto Docs](https://pinoo-moto.gitbook.io/pinoo-moto/).
+
+---
+
+## If you are using Pinoo ESP32
+
+Dual-signal modules (ultrasonic distance sensor) connect to **DOOR3, DOOR4, DOOR6, DOOR7 or DOOR8**. Example: `Pinoo_DistanceSensor distance(DOOR3);`

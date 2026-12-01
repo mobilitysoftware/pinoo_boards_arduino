@@ -59,3 +59,9 @@ Pinoo Moto'da dört kapı vardır (**DOOR1 - DOOR4**). Genel mesajdaki "Port 5, 
 * **Pinoo Moto'da geçerli kapılar:** DOOR3, DOOR4
 * Joystick iki analog giriş kullanır (X = pin4, Y = pin2), bu yüzden DOOR3 ya da DOOR4'e takılır. Çizgi izleme sensörü de iki analog çıkış verir (sol = pin4, sağ = pin2) ve aynı kuralla DOOR3'e takılır (DOOR4 motor sürücüyle ortak I2C olduğu için önerilmez).
 * Kapı haritası için: [Pinoo Moto Dokümanları](https://pinoo-moto.gitbook.io/pinoo-moto/).
+
+---
+
+## Pinoo ESP32 kullanıyorsanız
+
+Joystick ve çizgi izleme sensörü iki analog girişi olan **DOOR6, DOOR7 ya da DOOR8**'e bağlanır. Wi-Fi açıkken **DOOR8** kullanın. Örnek: `Pinoo_Joystick joystick(DOOR8);`
