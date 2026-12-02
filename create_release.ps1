@@ -11,7 +11,7 @@
 # =============================================================================
 
 param(
-    [string]$Version    = "1.0.11",
+    [string]$Version    = "1.0.12",
     [string]$GithubUser = "mobilitysoftware",
     [string]$GithubRepo = "pinoo_boards_arduino"
 )
