@@ -6,6 +6,7 @@
 #define SP_AP_PREFIX "Pinoo"  // kurulum ağının adı: Pinoo_XXXX
 #include <SmartProv.h>
 #include "WifiKurulum.h"
+#include <Preferences.h>
 
 // Pinoo ESP32'de durum LED'i USER LED (GPIO 13), sıfırlama düğmesi BOOT (GPIO 0).
 // SmartProv'un varsayılan LED pini (GPIO 2) bu kartta Motor 1'e bağlı olduğu için kullanılmaz.
@@ -32,6 +33,16 @@ bool wifiBagliMi() {
   return kurulum.isConnected();
 }
 
+// Token önce kurulum sayfasından (SmartProv) okunur. Orada yoksa Pinoo Kontrol Merkezi ile
+// aktivasyonda karta yazılan kopyaya bakılır. Böylece BOOT ile kurulum sıfırlansa da token kaybolmaz.
+// Token from the setup page first; otherwise the copy written at activation by Pinoo Control Center.
 String iotToken() {
-  return kurulum.getField("iot_token");
+  String t = kurulum.getField("iot_token");
+  if (t.length() > 0) return t;
+  Preferences p;
+  if (p.begin("pinoo", true)) {
+    t = p.getString("iot_token", "");
+    p.end();
+  }
+  return t;
 }

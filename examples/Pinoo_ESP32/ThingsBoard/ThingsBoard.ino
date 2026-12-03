@@ -8,7 +8,10 @@
  *
  * Gereksinimler / Requirements:
  *   - ThingsBoard sunucu adresi: iot.pinoo.io
- *   - Cihazınıza ait Access Token (ThingsBoard panelinden alınır)
+ *   - Cihazınıza ait Access Token. İki yoldan biri:
+ *       a) Kart Pinoo Kontrol Merkezi ile aktive edildiyse token kartta kayıtlıdır,
+ *          tb_token'ı "YOUR_DEVICE_TOKEN" olarak bırakman yeterli.
+ *       b) Ya da ThingsBoard panelinden alıp aşağıdaki tb_token'a yaz.
  *   - Port 5'te LDR sensörü (veya simüle edilmiş veri)
  *
  * Durum Göstergesi (RGB LED) / Status Indicator:
@@ -33,6 +36,7 @@
 #include <WiFi.h>
 #include <Arduino_MQTT_Client.h> // ThingsBoard için gereken MQTT istemcisi
 #include <ThingsBoard.h>         // ThingsBoard SDK ana başlığı
+#include <Preferences.h>         // Aktivasyonda karta yazılan token'ı okumak için
 
 // WiFi Ağ Bilgileri / WiFi Network Settings
 const char* ssid = "YOUR_WIFI_SSID";
@@ -40,7 +44,7 @@ const char* password = "YOUR_WIFI_PASSWORD";
 
 // ThingsBoard Sunucu Bilgileri / ThingsBoard Server Settings
 const char* tb_server = "iot.pinoo.io";       // Pinoo IoT Sunucusu / Pinoo IoT Server
-const char* tb_token = "YOUR_DEVICE_TOKEN";   // Cihaz Erişim Anahtarı / Device Access Token
+const char* tb_token = "YOUR_DEVICE_TOKEN";   // Cihaz Erişim Anahtarı / Device Access Token (boş bırakılırsa karttaki kullanılır)
 const uint16_t tb_port = 1883;                // Standart şifresiz MQTT portu / Unencrypted MQTT Port
 
 // Sensörler ve Göstergeler / Sensors & Indicators
@@ -51,6 +55,18 @@ Pinoo_RgbLed rgb(PINOO_INTERNAL_RGB, 2); // Dahili RGB LED / On-board RGB LED
 WiFiClient espClient;
 Arduino_MQTT_Client mqttClient(espClient);
 ThingsBoard tb(mqttClient);
+
+// Kullanılacak token: kodda yazılıysa o, değilse aktivasyonda karta kaydedilen.
+// Token to use: the one in the code, otherwise the one stored on the board at activation.
+String token;
+
+String aktivasyonToken() {
+  Preferences p;
+  if (!p.begin("pinoo", true)) return "";  // salt okunur / read-only
+  String t = p.getString("iot_token", "");
+  p.end();
+  return t;
+}
 
 // WiFi bağlantısını başlatan fonksiyon / Initialize WiFi connection
 void connectWiFi() {
@@ -76,14 +92,11 @@ void connectWiFi() {
 void connectThingsBoard() {
   if (!tb.connected()) {
     Serial.print("[TB] Sunucuya bağlanılıyor: ");
-    Serial.print(tb_server);
-    Serial.print(" (Token: ");
-    Serial.print(tb_token);
-    Serial.println(")");
+    Serial.println(tb_server);  // token güvenlik için yazdırılmaz / token is not printed
 
     rgb.setColorAll(0, 0, 255); // Bağlantı sırasında Mavi LED
 
-    if (!tb.connect(tb_server, tb_token, tb_port)) {
+    if (!tb.connect(tb_server, token.c_str(), tb_port)) {
       Serial.println("[TB] Sunucu bağlantısı başarısız!");
       rgb.setColorAll(255, 0, 0); // Hata durumunda Kırmızı LED
       delay(1000);
@@ -105,6 +118,17 @@ void setup() {
   rgb.begin();
   rgb.setBrightness(40);
   rgb.clear();
+
+  token = tb_token;
+  if (token.length() == 0 || token == "YOUR_DEVICE_TOKEN") {
+    token = aktivasyonToken();
+  }
+  if (token.length() == 0) {
+    Serial.println("[TB] Token yok! Kartı Pinoo Kontrol Merkezi ile aktive et ya da tb_token'a yaz.");
+    Serial.println("[TB] No token! Activate the board with Pinoo Control Center or set tb_token.");
+    rgb.setColorAll(255, 0, 0);
+    while (true) delay(1000);
+  }
 
   connectWiFi();
 }

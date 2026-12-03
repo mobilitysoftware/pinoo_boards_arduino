@@ -7,6 +7,9 @@
  * iot.pinoo.io'daki cihazının erişim anahtarını (token) yazarsın. Kart bunları saklar ve
  * sonraki açılışlarda kendiliğinden bağlanır.
  *
+ * Kartı Pinoo Kontrol Merkezi ile aktive ettiysen token zaten kartta kayıtlıdır: kurulum
+ * sayfasında token kutusunu boş bırakabilirsin.
+ *
  * Bu örnek üç parçaya bölünmüştür (Arduino IDE'de üstteki sekmeler):
  *   - WifiKurulum : Wi-Fi ve token kurulumu (SmartProv)
  *   - IotBaglanti : iot.pinoo.io bağlantısı, veri gönderme, komut alma
