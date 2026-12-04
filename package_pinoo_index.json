@@ -12,12 +12,12 @@
                                            {
                                                "name":  "Pinoo AVR Boards",
                                                "architecture":  "avr",
-                                               "version":  "1.0.12",
+                                               "version":  "1.0.13",
                                                "category":  "Contributed",
-                                               "url":  "https://github.com/mobilitysoftware/pinoo_boards_arduino/releases/download/v1.0.12/pinoo-avr-1.0.12.zip",
-                                               "archiveFileName":  "pinoo-avr-1.0.12.zip",
-                                               "checksum":  "SHA-256:9EE3DC255104DAF29FC5855DEC01AAB1BEF2578A96BDFA46E50B09704E99E588",
-                                               "size":  "1241647",
+                                               "url":  "https://github.com/mobilitysoftware/pinoo_boards_arduino/releases/download/v1.0.13/pinoo-avr-1.0.13.zip",
+                                               "archiveFileName":  "pinoo-avr-1.0.13.zip",
+                                               "checksum":  "SHA-256:6F0F6B52A996BB920021F05ADD140C153178E6ACE5CD9BFFEBBADBB29B67DFFF",
+                                               "size":  "1246344",
                                                "help":  {
                                                             "online":  "https://github.com/mobilitysoftware/pinoo_boards_arduino/"
                                                         },
@@ -56,12 +56,12 @@
                                            {
                                                "name":  "Pinoo ESP32 Boards",
                                                "architecture":  "esp32",
-                                               "version":  "1.0.12",
+                                               "version":  "1.0.13",
                                                "category":  "Contributed",
-                                               "url":  "https://github.com/mobilitysoftware/pinoo_boards_arduino/releases/download/v1.0.12/pinoo-esp32-1.0.12.zip",
-                                               "archiveFileName":  "pinoo-esp32-1.0.12.zip",
-                                               "checksum":  "SHA-256:B6F7668B775B2CB8E33C8102CFEA9CB6BAA8B2F1B4AEB1C1D7672E0B2390D572",
-                                               "size":  "38109857",
+                                               "url":  "https://github.com/mobilitysoftware/pinoo_boards_arduino/releases/download/v1.0.13/pinoo-esp32-1.0.13.zip",
+                                               "archiveFileName":  "pinoo-esp32-1.0.13.zip",
+                                               "checksum":  "SHA-256:9987DFAE62877E11502D26689E63B59571A424AC72CEAB0E1E51A53D1C4A63BA",
+                                               "size":  "38114558",
                                                "help":  {
                                                             "online":  "https://github.com/mobilitysoftware/pinoo_boards_arduino/"
                                                         },
@@ -91,12 +91,12 @@
                                            {
                                                "name":  "Pinoo ESP8266 Boards",
                                                "architecture":  "esp8266",
-                                               "version":  "1.0.12",
+                                               "version":  "1.0.13",
                                                "category":  "Contributed",
-                                               "url":  "https://github.com/mobilitysoftware/pinoo_boards_arduino/releases/download/v1.0.12/pinoo-esp8266-1.0.12.zip",
-                                               "archiveFileName":  "pinoo-esp8266-1.0.12.zip",
-                                               "checksum":  "SHA-256:0A705E190B7A2B7570C7EB56BAA9FB14CD245C7C0375D2557DCFCF28CFA1CC2B",
-                                               "size":  "36743338",
+                                               "url":  "https://github.com/mobilitysoftware/pinoo_boards_arduino/releases/download/v1.0.13/pinoo-esp8266-1.0.13.zip",
+                                               "archiveFileName":  "pinoo-esp8266-1.0.13.zip",
+                                               "checksum":  "SHA-256:FE189724DB6D604DB884BCCE8938B75FE1C7DA956FA2A558615E738268F151E8",
+                                               "size":  "36748043",
                                                "help":  {
                                                             "online":  "https://github.com/mobilitysoftware/pinoo_boards_arduino/"
                                                         },
