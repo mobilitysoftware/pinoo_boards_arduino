@@ -17,7 +17,7 @@ $ExtLibs = @("Adafruit_NeoPixel", "IRremote", "LiquidCrystal_I2C", "Adafruit_PWM
 # ArduinoHttpClient: needed by the bundled ThingsBoard library (Arduino_HTTP_Client), ESP32 only
 $PlatformExtLibs = @{ "esp32" = @("ArduinoHttpClient") }
 
-$Version = "1.0.11"
+$Version = "1.0.13"
 
 # Platform Destinations
 $Destinations = @(
