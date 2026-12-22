@@ -5,7 +5,7 @@
  * Bu örnek Port 7'ye bağlı ultrasonik mesafe sensöründen (HC-SR04) 
  * santimetre cinsinden mesafe ölçmeyi gösterir.
  *
- * UYARI: Port 7 çift yönlü dijital/analog pindir (Trig=D25, Echo=D26).
+ * UYARI: Port 7 çift yönlü dijital/analog pindir (Trig=D26, Echo=D25).
  *
  * Bilingual (TR/EN) ultrasonic distance sensor example for Pinoo ESP32 Shield.
  */
@@ -16,7 +16,7 @@
   #error "Bu ornek yalnizca Pinoo ESP32 Shield icin gecerlidir. / This example is only for Pinoo ESP32 Shield."
 #endif
 
-// Port 7 üzerinde mesafe sensörü / Distance sensor on Port 7 (Trig=D25, Echo=D26)
+// Port 7 üzerinde mesafe sensörü / Distance sensor on Port 7 (Trig=D26, Echo=D25)
 Pinoo_DistanceSensor mesafe(DOOR7);
 
 void setup() {

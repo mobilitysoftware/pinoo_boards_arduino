@@ -61,7 +61,7 @@
         "For support visit: https://github.com/mobilitysoftware/pinoo_boards_arduino/blob/main/errors/E04.md"
 
     #define PINOO_ERR_E13 \
-        "PINOO ERROR [E13]: On Pinoo ESP32, DOOR5 and DOOR9 are input-only. Output modules (LED, Buzzer, RGB LED, Servo, Temperature-Humidity) need DOOR1, DOOR2, DOOR3, DOOR4, DOOR6, DOOR7, DOOR8 or DOOR10. Input modules (Button, Motion, Tilt) and analog sensors work on DOOR5 and DOOR9. " \
+        "PINOO ERROR [E13]: On Pinoo ESP32, DOOR5 and DOOR9 are input-only. Output modules (LED, Buzzer, RGB LED, Servo, Temperature-Humidity) need DOOR1, DOOR2, DOOR3, DOOR4, DOOR6, DOOR7 or DOOR8 (DOOR10 is the I2C door). Input modules (Button, Motion, Tilt) and analog sensors work on DOOR5 and DOOR9. " \
         "For support visit: https://github.com/mobilitysoftware/pinoo_boards_arduino/blob/main/errors/E13.md"
 #else
     #define PINOO_ERR_E01 \
@@ -83,7 +83,7 @@
   #if defined(ARDUINO_PINOO_ESP32) || defined(PINOO_BOARD_ESP32) || defined(ARDUINO_ARCH_ESP32)
     // Pinoo ESP32: DOOR5 and DOOR9 are input-only (GPIO 34/35/36/39).
     #define PINOO_ERR_E13 \
-        "PINOO ERROR [E13]: On Pinoo ESP32, DOOR5 and DOOR9 are input-only. Output modules (LED, Buzzer, RGB LED, Servo, Temperature-Humidity) need DOOR1, DOOR2, DOOR3, DOOR4, DOOR6, DOOR7, DOOR8 or DOOR10. Input modules (Button, Motion, Tilt) and analog sensors work on DOOR5 and DOOR9. " \
+        "PINOO ERROR [E13]: On Pinoo ESP32, DOOR5 and DOOR9 are input-only. Output modules (LED, Buzzer, RGB LED, Servo, Temperature-Humidity) need DOOR1, DOOR2, DOOR3, DOOR4, DOOR6, DOOR7 or DOOR8 (DOOR10 is the I2C door). Input modules (Button, Motion, Tilt) and analog sensors work on DOOR5 and DOOR9. " \
         "For support visit: https://github.com/mobilitysoftware/pinoo_boards_arduino/blob/main/errors/E13.md"
   #else
     #define PINOO_ERR_E13 \

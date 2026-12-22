@@ -196,7 +196,7 @@ struct PinooESP32Door5 {
     static constexpr bool is_digital    = false;
     static constexpr bool is_analog     = true;
     static constexpr bool is_pwm        = false;
-    static constexpr bool is_dual       = true;
+    static constexpr bool is_dual       = false; // input-only: TRIG cannot be driven
     static constexpr bool has_dual_analog = true;
     static constexpr bool is_input_only = true;  // GPIO 36 & 39: output not possible
     static constexpr bool is_i2c        = false;
@@ -256,7 +256,7 @@ struct PinooESP32Door9 {
     static constexpr bool is_digital    = false;
     static constexpr bool is_analog     = true;
     static constexpr bool is_pwm        = false;
-    static constexpr bool is_dual       = true;
+    static constexpr bool is_dual       = false; // input-only: TRIG cannot be driven
     static constexpr bool has_dual_analog = true;
     static constexpr bool is_input_only = true;  // GPIO 34 & 35: output not possible
     static constexpr bool is_i2c        = false;
@@ -268,10 +268,10 @@ struct PinooESP32Door10 {
     static constexpr uint8_t pin_b      = PINOO_ESP32_PORT10_SCL;
     static constexpr uint8_t pin4       = PINOO_ESP32_PORT10_SDA;
     static constexpr uint8_t pin2       = PINOO_ESP32_PORT10_SCL;
-    static constexpr bool is_digital    = true;
+    static constexpr bool is_digital    = false; // I2C door (SDA/SCL with pull-ups): not for digital modules
     static constexpr bool is_analog     = false;
     static constexpr bool is_pwm        = false;
-    static constexpr bool is_dual       = true;
+    static constexpr bool is_dual       = false; // SDA/SCL is a bus, not a TRIG/ECHO pair
     static constexpr bool has_dual_analog = false;
     static constexpr bool is_input_only = false;
     static constexpr bool is_i2c        = true;

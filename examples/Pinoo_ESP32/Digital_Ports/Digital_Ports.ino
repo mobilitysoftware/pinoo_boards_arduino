@@ -28,7 +28,7 @@ Pinoo_Button buton(DOOR2);
 Pinoo_Buzzer buzzer(DOOR3, PASSIVE_BUZZER);
 
 // Port 7 üzerinde ultrasonik mesafe sensörü
-// Ultrasonic distance sensor on Port 7 (Trig=D25, Echo=D26)
+// Ultrasonic distance sensor on Port 7 (Trig=D26, Echo=D25)
 Pinoo_DistanceSensor mesafe(DOOR7);
 
 void setup() {
